@@ -74,7 +74,6 @@ class _FormScreenState extends State<FormScreen> {
           key: _formKey,
           child: Column(
             children: [
-              // FULL NAME FIELD
               TextFormField(
                 controller: _nameController,
                 decoration: const InputDecoration(
