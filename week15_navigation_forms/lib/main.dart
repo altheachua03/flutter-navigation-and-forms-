@@ -4,7 +4,6 @@ void main() {
   runApp(const MyApp());
 }
 
-// DATA CLASS FOR PASSING INFORMATION
 class RegistrationData {
   final String name;
   final String email;
@@ -12,7 +11,6 @@ class RegistrationData {
   RegistrationData({required this.name, required this.email});
 }
 
-// MAIN APPLICATION
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -30,7 +28,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// REGISTRATION FORM SCREEN
 class FormScreen extends StatefulWidget {
   const FormScreen({super.key});
 
@@ -52,7 +49,6 @@ class _FormScreenState extends State<FormScreen> {
     super.dispose();
   }
 
-  // SUBMIT AND VALIDATE FORM
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
       final registrationData = RegistrationData(
@@ -96,7 +92,6 @@ class _FormScreenState extends State<FormScreen> {
 
               const SizedBox(height: 20),
 
-              // EMAIL ADDRESS FIELD
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -124,7 +119,6 @@ class _FormScreenState extends State<FormScreen> {
 
               const SizedBox(height: 25),
 
-              // SUBMIT BUTTON
               ElevatedButton(
                 onPressed: _submitForm,
                 child: const Text('Submit'),
@@ -137,13 +131,11 @@ class _FormScreenState extends State<FormScreen> {
   }
 }
 
-// CONFIRMATION SCREEN
 class ConfirmationScreen extends StatelessWidget {
   const ConfirmationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // RECEIVE INFORMATION FROM REGISTRATION SCREEN
     final registrationData =
         ModalRoute.of(context)!.settings.arguments as RegistrationData;
 
@@ -175,7 +167,6 @@ class ConfirmationScreen extends StatelessWidget {
 
             const SizedBox(height: 30),
 
-            // BACK BUTTON
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(context);
